@@ -12,21 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "e04ff30d8a577b0c035c19112c84d8bd03c36ff9de9eb22ac0446d41fcbd1e7e",
-      "source": {
-        "revision": "fb0f5991c5a8be851fd82a5a2c91f18c263c6822",
-        "path": "README.md",
-        "sha256": "45621ff59b58f9700cb06b77f7159ed11d4945f559112cd37fd8ef625dc4d430",
-        "authors": [
-          "Krystian Gajdzica",
-          "Robin Visser",
-          "Maciej Zakarczemny",
-          "Błażej Żmija"
-        ],
-        "locator": "Section Six, item One, second clause of the first sentence, page sixteen. The leading expression is in Theorem One dot Two on page three.",
-        "prior_credit": "Gajdzica, Visser, Zakarczemny and Żmija posed the question. The Trureturing note gives a written coefficient expansion with effective constants. Its fixed-width packing argument adapts the earlier public proof posted by loning. The registered error bound uses a coarser explicit cutoff and remainder constant."
-      },
       "reading": {
         "en": {
           "statement": "Let $p(m,n)$ be the number of multisets of rectangles with positive integer side lengths that tile an $m\\times n$ rectangle with all sides parallel to the coordinate axes. A piece of size $a\\times b$ has the same type as a piece of size $b\\times a$. Each multiset counts once, regardless of how many tilings realize it.\n\nThe authors ask for an effective error term in the fixed-width asymptotic of their Theorem One dot Two. Write\n$$\nH_m=\\sum_{a=1}^{m}\\frac1a,\\qquad\nA=\\frac{\\pi^2 H_m}{6},\\qquad B=\\frac{m^2}{2},\\qquad\nC=\\frac{(m!)^{m-1/2}}{(2\\pi)^{m/2}},\\qquad t=\\sqrt{\\frac{A}{mn}}.\n$$\nThe leading expression in the theorem is\n$$\n\\mathcal L_m(mn)=\\frac{C}{2\\sqrt{\\pi A}}t^{B+3/2}\\exp(2A/t).\n$$\nProve the following quantitative answer. Define\n$$\nK_m=2^{1024(m+1)^4},\\qquad\nc_1=-\\frac{m(m+1)(3m^2-m-1)}{48}\n    -\\frac{(2B+1)(2B+3)}{16A}.\n$$\nFor every positive integer $m$ and every integer $n\\ge K_m$, show that\n$$\n\\left|\\frac{p(m,n)}{\\mathcal L_m(mn)}-1-c_1 t\\right|\\le K_m t^2.\n$$\nIn particular, the relative error in the leading expression is at most $|c_1|t+K_m t^2$ on the same range.",
@@ -38,7 +23,46 @@
           "title": "固定宽度矩形分拆渐近式的有效误差",
           "value": "该估计给出每个固定宽度下首项渐近式的一阶修正，并为余项给出显式常数和适用阈值。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The fixed estimate covers m = 1 and n equal to the cutoff. For width one every relaxed multiset yields a tiling by placing the rods consecutively.",
+        "correspondence": {
+          "conclusion": "The normalized count admits the displayed correction c₁t with absolute remainder at most K_m t². A triangle inequality gives the manuscript's relative-error corollary.",
+          "correspondence": "Theorem 1.2's leading factor results from substituting N = mn and t² = A/N into the frozen expression. The fixed note proves the required relaxed coefficient estimate and transfers it to the tilable count.",
+          "definitions": "The Lean count uses a set of finite multisets of sorted integer side pairs, with a finite family of real origins and a unique half-open covering witness.",
+          "hypotheses": "The width ranges over all positive integers. For each width, the length ranges over integers at or above the stated positive cutoff.",
+          "reviewer": "site-review-9XV7snfDWHOk9J89WVhXILoO1wLJoIciwA33rCAuRgg",
+          "scope": "This formalizes the effective-error clause at fixed width, using the same count and leading term as the paper. The packing-ratio estimate and the growing-width question have separate scopes.",
+          "source_statement": "Section 6(1), page 16, of arXiv:2611.37813v1 asks for an effective error in Theorem 1.2. Theorem 1.2, page 3, supplies the fixed-width leading equivalent."
+        },
+        "dependencies": "The paper fixes the definition and leading equivalent. The cited project note provides the fixed-width coefficient and transfer proof. The note's Lean scope lists auxiliary results.",
+        "domains": "Both host dimensions and both tile side lengths are integers with the indicated positivity. Tile origins and the normalized asymptotic expression are real.",
+        "evidence": {
+          "audit_sha256": "a3ed01c41f2ddc72b622d68fbc970c6dc0444ea556338b4f357bfd16917aa9e0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "28d9af654c4541c50fc32a99d0e82c7365c47e4b67383afa36948c3aa1402084"
+        },
+        "nonvacuity": "At the cutoff the host has positive area and admits the single-piece tiling. Finiteness follows from the area and side bounds, and the leading factor is positive.",
+        "preparer": "site-publication-fb0f5991c5a8be851fd82a5a2c91f18c263c6822",
+        "reviewer": "site-review-9XV7snfDWHOk9J89WVhXILoO1wLJoIciwA33rCAuRgg",
+        "source_sha256": "45621ff59b58f9700cb06b77f7159ed11d4945f559112cd37fd8ef625dc4d430",
+        "target_digest": "e04ff30d8a577b0c035c19112c84d8bd03c36ff9de9eb22ac0446d41fcbd1e7e"
+      },
+      "source": {
+        "authors": [
+          "Krystian Gajdzica",
+          "Robin Visser",
+          "Maciej Zakarczemny",
+          "Błażej Żmija"
+        ],
+        "locator": "Section Six, item One, second clause of the first sentence, page sixteen. The leading expression is in Theorem One dot Two on page three.",
+        "path": "README.md",
+        "prior_credit": "Gajdzica, Visser, Zakarczemny and Żmija posed the question. The Trureturing note gives a written coefficient expansion with effective constants. Its fixed-width packing argument adapts the earlier public proof posted by loning. The registered error bound uses a coarser explicit cutoff and remainder constant.",
+        "revision": "fb0f5991c5a8be851fd82a5a2c91f18c263c6822",
+        "sha256": "45621ff59b58f9700cb06b77f7159ed11d4945f559112cd37fd8ef625dc4d430"
+      },
+      "state": "ready",
+      "target_digest": "e04ff30d8a577b0c035c19112c84d8bd03c36ff9de9eb22ac0446d41fcbd1e7e"
     }
   }
 }
