@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The theorem and the target both include width one, with the ordinary integer partition count.",
+      "clause": "original-question",
+      "conclusion": "An explicit cutoff and a first-order expansion with a numerical remainder meet this request.",
+      "definitions": "The published theorem supplies the leading function for the tileable rectangle partition count.",
+      "dependencies": "Theorem 1.2 on page 3 and Section 6(1) on page 16 of arXiv:2611.37813v1 identify the request.",
+      "hypotheses": "The selected second clause explicitly asks for an effective error in Theorem 1.2 at fixed width.",
+      "nonvacuity": "A single rectangle tiles the host at the stated cutoff, and its leading function is positive.",
+      "quantifiers": "The authors fix any positive integer width, then let the positive integer length vary.",
+      "scope_and_credit": "Gajdzica, Visser, Zakarczemny and Żmija posed this clause. The fixed project note supplies the later bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A finite closed tiling gives the half-open covering by a sufficiently small movement in both positive coordinate directions. Taking closures gives the converse.",
+      "clause": "tileable-multisets",
+      "conclusion": "Set.ncard counts multisets only, so different arrangements of the same multiset contribute once.",
+      "definitions": "Both side lengths are positive integers. Sorted side pairs identify the two orientations.",
+      "dependencies": "This is the rectangle partition convention in Section 1.1 on page 1 of the original paper.",
+      "hypotheses": "Each half-open piece lies inside the host and exactly one piece covers each point of its half-open interior and included edges.",
+      "nonvacuity": "The one-piece tiling supplies an instance. Area at least one per piece and the finite side bounds give a finite multiset space.",
+      "quantifiers": "The definition counts each multiset for which there exists a finite indexed placement.",
+      "scope_and_credit": "The frozen representation uses real placement witnesses for the geometric definition credited to the four authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Width one and the exact threshold n = cutoff are both included by weak inequalities.",
+      "clause": "fixed-width-quantifiers",
+      "conclusion": "The estimate holds for every length in the range for each positive width.",
+      "definitions": "The width and the length are natural numbers in Lean and denote the two integer host dimensions.",
+      "dependencies": "Theorem 1.2 is for each fixed positive integer width. The note gives explicit cutoffs for the two width cases.",
+      "hypotheses": "The premises are 1 ≤ m and cutoff ≤ n. The manuscript permits integer lengths subject to the same positive cutoff.",
+      "nonvacuity": "For each positive width, n = cutoff instantiates the quantified claim and gives a positive host area.",
+      "quantifiers": "The universal width quantifier comes first, then the cutoff is fixed from that width, then length is universally quantified.",
+      "scope_and_credit": "The later paper clause on growing widths is a separate question and is outside the source statement being formalized.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 1 the harmonic sum is 1, A is π²/6 and B is 1/2.",
+      "clause": "leading-parameters",
+      "conclusion": "The definitions give the harmonic sum, A, B, C and t in the displayed formula.",
+      "definitions": "The harmonic sum uses a+1 on Finset.range m, area is mn, and the real powers in C have positive bases.",
+      "dependencies": "The paper gives these constants on page 3 and in Section 4.1. Basel's identity converts ζ(2) to π²/6.",
+      "hypotheses": "The frozen inequalities imply m ≥ 1 and n ≥ 1, so A and the area are positive.",
+      "nonvacuity": "The uncorrected coefficient A is positive and t is a positive square root throughout the range.",
+      "quantifiers": "For each admitted pair of dimensions the parameter definitions determine unique real values.",
+      "scope_and_credit": "The constants are those of the original authors. The Trureturing note adopts them in lines 42 through 47.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The width-one leading expression reduces to the Hardy–Ramanujan leading equivalent in Theorem 1.2.",
+      "clause": "leading-expression",
+      "conclusion": "Substituting t² = A/(mn) gives C A^((m²+1)/4) (mn)^(-(m²+3)/4) exp(2√(Amn))/(2√π).",
+      "definitions": "The code multiplies the constant factor, the real power of t and the exponential in the same order as the manuscript.",
+      "dependencies": "The primary formula is on page 3 and is also derived from the coefficient asymptotic on page 12.",
+      "hypotheses": "Here A and t are positive. The resulting leading expression is a positive denominator.",
+      "nonvacuity": "The square roots, exponential and real powers are defined at every admissible length, including the cutoff.",
+      "quantifiers": "The leading expression is evaluated for each admitted length at the previously fixed width.",
+      "scope_and_credit": "The normalized count p divided by this leading expression is the subject of the selected original question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For width one the coefficient threshold alone suffices. At every larger width the packing threshold also applies.",
+      "clause": "explicit-cutoff",
+      "conclusion": "This same integer is used as the length threshold and, after real coercion, as the coefficient of the quadratic remainder.",
+      "definitions": "The cutoff is natural-number exponentiation of base two with exponent 1024 times (m+1) to the fourth power.",
+      "dependencies": "The note gives the packing cutoff in lines 225 through 239 and the coefficient cutoff in lines 394 through 405. Their bounds are dominated by this power of two.",
+      "hypotheses": "The lower bound on length is inclusive. Its large value also ensures the standing n ≥ m in the written packing proof.",
+      "nonvacuity": "The cutoff is finite and positive for every natural width, so the admissible length range contains its endpoint.",
+      "quantifiers": "The cutoff depends only on the universally quantified positive width and is fixed before the length varies.",
+      "scope_and_credit": "The source asks for an effective error. The frozen manuscript chooses the common explicit majorant of the note's constants.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For width one, D = −1/24 and c₁ = −1/24 − 1/(2A), in agreement with the classical check.",
+      "clause": "first-correction",
+      "conclusion": "The two addends of the displayed coefficient agree with Lean's definitions of D and c₁.",
+      "definitions": "D is the linear coefficient of the analytic Euler-product factor. The second term is the Gaussian saddle correction.",
+      "dependencies": "The fixed note derives D in lines 298 through 303 and computes the Gaussian moments in lines 325 through 330.",
+      "hypotheses": "The positive lower bound A ≥ 1 permits the division in the coefficient and the uniform bound on its magnitude.",
+      "nonvacuity": "Both parts of the coefficient are finite real numbers for every included positive width.",
+      "quantifiers": "The coefficient is fixed for each positive width and is used uniformly for all admitted lengths.",
+      "scope_and_credit": "The Trureturing project's written coefficient expansion supplies the correction used by this formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At width one the packing defect vanishes. The same inequality holds at the cutoff endpoint.",
+      "clause": "quadratic-remainder",
+      "conclusion": "The absolute normalized remainder is bounded by the frozen cutoff times the square of t.",
+      "definitions": "The numerator is tileCount and the denominator is leading. The normalized difference subtracts both 1 and c₁ times t.",
+      "dependencies": "The note bounds E_m in lines 316 through 342 and transfers it in lines 394 through 405. Its sum with 12 B_m κ⁻² is at most the chosen cutoff.",
+      "hypotheses": "The same width-dependent cutoff enforces the hypotheses of the coefficient and, when applicable, packing estimates.",
+      "nonvacuity": "The count is positive and finite, and the normalization divides by a strictly positive leading term.",
+      "quantifiers": "The inequality is asserted at every length at or above the frozen cutoff for every positive width.",
+      "scope_and_credit": "The fixed note provides the written solution and cites loning for the earlier fixed-width packing proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same derivation applies at width one and at the inclusive cutoff endpoint.",
+      "clause": "relative-error-corollary",
+      "conclusion": "The triangle inequality applied to the displayed Lean conclusion gives |p/L − 1| ≤ |c₁|t + K_m t².",
+      "definitions": "The relative error is the absolute value of the normalized count minus one.",
+      "dependencies": "The frozen estimate and the triangle inequality suffice directly once the leading term and t are positive.",
+      "hypotheses": "Positivity of t identifies |c₁t| with |c₁|t and ensures a nonnegative upper bound.",
+      "nonvacuity": "Every previously admissible length remains admissible for this immediate consequence.",
+      "quantifiers": "The corollary uses exactly the same universal width and length range as the main assertion.",
+      "scope_and_credit": "The final sentence of the manuscript presents a direct consequence of the effective estimate for the original second clause.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "28d9af654c4541c50fc32a99d0e82c7365c47e4b67383afa36948c3aa1402084",
+  "repository": "lean4human/L4H-20261214-054735-0191-EffectiveFixedWidthRectanglePartitionAsymptoticError",
+  "reviewer_operation": "site-review-9XV7snfDWHOk9J89WVhXILoO1wLJoIciwA33rCAuRgg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen proposition answers the effective-error clause of Section 6(1) under the full fixed-width scope of Theorem 1.2. Substituting the stated t into the manuscript's leading function recovers the paper's leading equivalent. The note's four-term coefficient error gives E_m t², and the width-m packing defect contributes at most 12 B_m κ⁻² t² when m ≥ 2. If u = m+1, the packing cutoff is at most 2^(340+416u), the coefficient cutoff at most 2^(2u⁴+405+20u), and the maximum of the exponents for the two error coefficients plus one is below 1024u⁴. At width one the packing term vanishes. Hence the same explicit K_m bounds the applicable thresholds and remainder coefficient for every admitted width.",
+  "source_digest": "45621ff59b58f9700cb06b77f7159ed11d4945f559112cd37fd8ef625dc4d430",
+  "target_id": "proposition"
+}
