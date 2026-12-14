@@ -1,0 +1,126 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The authors ask for an effective error term in the fixed-width asymptotic of their Theorem One dot Two.",
+      "id": "original-question",
+      "lean_fragment": "  ∀ m : ℕ, 1 ≤ m →\n    let cutoff : ℕ := 2 ^ (1024 * (m + 1) ^ 4)\n    ∀ n : ℕ, cutoff ≤ n →\n      let harmonic : ℝ := (Finset.range m).sum fun a => 1 / ((a : ℝ) + 1)\n      let area : ℝ := (m : ℝ) * (n : ℝ)\n      let A : ℝ := Real.pi ^ 2 * harmonic / 6\n      let B : ℝ := (m : ℝ) ^ 2 / 2\n      let C : ℝ := Real.rpow (Nat.factorial m : ℝ) ((m : ℝ) - 1 / 2) /\n        Real.rpow (2 * Real.pi) ((m : ℝ) / 2)\n      let t : ℝ := Real.sqrt (A / area)\n      let leading : ℝ := C / (2 * Real.sqrt (Real.pi * A)) *\n        Real.rpow t (B + 3 / 2) * Real.exp (2 * A / t)\n      let D : ℝ := -((m : ℝ) * ((m : ℝ) + 1) *\n        (3 * (m : ℝ) ^ 2 - (m : ℝ) - 1)) / 48\n      let c₁ : ℝ := D - (2 * B + 1) * (2 * B + 3) / (16 * A)\n      |(tileCount m n : ℝ) / leading - 1 - c₁ * t| ≤ (cutoff : ℝ) * t ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $p(m,n)$ be the number of multisets of rectangles with positive integer side lengths that tile an $m\\times n$ rectangle with all sides parallel to the coordinate axes. A piece of size $a\\times b$ has the same type as a piece of size $b\\times a$. Each multiset counts once, regardless of how many tilings realize it.",
+      "id": "tileable-multisets",
+      "lean_fragment": "  let tileCount : ℕ → ℕ → ℕ := fun m n =>\n    Set.ncard {pieces : Multiset (ℕ × ℕ) |\n      ∃ (k : ℕ) (sides : Fin k → ℕ × ℕ) (origin : Fin k → ℝ × ℝ),\n        let contains := fun (i : Fin k) (x y : ℝ) =>\n          (origin i).1 ≤ x ∧ x < (origin i).1 + ((sides i).1 : ℝ) ∧\n          (origin i).2 ≤ y ∧ y < (origin i).2 + ((sides i).2 : ℝ)\n        (↑(List.ofFn fun i =>\n          (min (sides i).1 (sides i).2, max (sides i).1 (sides i).2)) :\n          Multiset (ℕ × ℕ)) = pieces ∧\n        (∀ i : Fin k,\n          0 < (sides i).1 ∧ 0 < (sides i).2 ∧\n          0 ≤ (origin i).1 ∧ 0 ≤ (origin i).2 ∧\n          (origin i).1 + ((sides i).1 : ℝ) ≤ (m : ℝ) ∧\n          (origin i).2 + ((sides i).2 : ℝ) ≤ (n : ℝ)) ∧\n        (∀ x y : ℝ, 0 ≤ x → x < (m : ℝ) → 0 ≤ y → y < (n : ℝ) →\n          ∃! i : Fin k, contains i x y) }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $m$ and every integer $n\\ge K_m$, show that",
+      "id": "fixed-width-quantifiers",
+      "lean_fragment": "  ∀ m : ℕ, 1 ≤ m →\n    let cutoff : ℕ := 2 ^ (1024 * (m + 1) ^ 4)\n    ∀ n : ℕ, cutoff ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nH_m=\\sum_{a=1}^{m}\\frac1a,\\qquad\nA=\\frac{\\pi^2 H_m}{6},\\qquad B=\\frac{m^2}{2},\\qquad\nC=\\frac{(m!)^{m-1/2}}{(2\\pi)^{m/2}},\\qquad t=\\sqrt{\\frac{A}{mn}}.\n$$",
+      "id": "leading-parameters",
+      "lean_fragment": "      let harmonic : ℝ := (Finset.range m).sum fun a => 1 / ((a : ℝ) + 1)\n      let area : ℝ := (m : ℝ) * (n : ℝ)\n      let A : ℝ := Real.pi ^ 2 * harmonic / 6\n      let B : ℝ := (m : ℝ) ^ 2 / 2\n      let C : ℝ := Real.rpow (Nat.factorial m : ℝ) ((m : ℝ) - 1 / 2) /\n        Real.rpow (2 * Real.pi) ((m : ℝ) / 2)\n      let t : ℝ := Real.sqrt (A / area)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The leading expression in the theorem is\n$$\n\\mathcal L_m(mn)=\\frac{C}{2\\sqrt{\\pi A}}t^{B+3/2}\\exp(2A/t).\n$$",
+      "id": "leading-expression",
+      "lean_fragment": "      let leading : ℝ := C / (2 * Real.sqrt (Real.pi * A)) *\n        Real.rpow t (B + 3 / 2) * Real.exp (2 * A / t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "K_m=2^{1024(m+1)^4},\\qquad",
+      "id": "explicit-cutoff",
+      "lean_fragment": "    let cutoff : ℕ := 2 ^ (1024 * (m + 1) ^ 4)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "c_1=-\\frac{m(m+1)(3m^2-m-1)}{48}\n    -\\frac{(2B+1)(2B+3)}{16A}.",
+      "id": "first-correction",
+      "lean_fragment": "      let D : ℝ := -((m : ℝ) * ((m : ℝ) + 1) *\n        (3 * (m : ℝ) ^ 2 - (m : ℝ) - 1)) / 48\n      let c₁ : ℝ := D - (2 * B + 1) * (2 * B + 3) / (16 * A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\left|\\frac{p(m,n)}{\\mathcal L_m(mn)}-1-c_1 t\\right|\\le K_m t^2.\n$$",
+      "id": "quadratic-remainder",
+      "lean_fragment": "      |(tileCount m n : ℝ) / leading - 1 - c₁ * t| ≤ (cutoff : ℝ) * t ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In particular, the relative error in the leading expression is at most $|c_1|t+K_m t^2$ on the same range.",
+      "id": "relative-error-corollary",
+      "lean_fragment": "      |(tileCount m n : ℝ) / leading - 1 - c₁ * t| ≤ (cutoff : ℝ) * t ^ 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fb0f5991c5a8be851fd82a5a2c91f18c263c6822",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition makes the tiling convention explicit and states a first-order correction with a single explicit bound serving as both the length cutoff and the quadratic remainder coefficient.",
+      "credit": "Krystian Gajdzica, Robin Visser, Maciej Zakarczemny and Błażej Żmija posed the question in Section 6(1) of their first arXiv version. The Trureturing project supplied the written coefficient expansion and transfer, crediting loning's earlier public fixed-width packing proof.",
+      "motivation": "Theorem 1.2 gives the leading asymptotic for counting rectangular partitions of fixed width. The requested effective error describes how accurately that leading expression approximates the count at a given length.",
+      "statement": "Let $p(m,n)$ be the number of multisets of rectangles with positive integer side lengths that tile an $m\\times n$ rectangle with all sides parallel to the coordinate axes. A piece of size $a\\times b$ has the same type as a piece of size $b\\times a$. Each multiset counts once, regardless of how many tilings realize it.\n\nThe authors ask for an effective error term in the fixed-width asymptotic of their Theorem One dot Two. Write\n$$\nH_m=\\sum_{a=1}^{m}\\frac1a,\\qquad\nA=\\frac{\\pi^2 H_m}{6},\\qquad B=\\frac{m^2}{2},\\qquad\nC=\\frac{(m!)^{m-1/2}}{(2\\pi)^{m/2}},\\qquad t=\\sqrt{\\frac{A}{mn}}.\n$$\nThe leading expression in the theorem is\n$$\n\\mathcal L_m(mn)=\\frac{C}{2\\sqrt{\\pi A}}t^{B+3/2}\\exp(2A/t).\n$$\nProve the following quantitative answer. Define\n$$\nK_m=2^{1024(m+1)^4},\\qquad\nc_1=-\\frac{m(m+1)(3m^2-m-1)}{48}\n    -\\frac{(2B+1)(2B+3)}{16A}.\n$$\nFor every positive integer $m$ and every integer $n\\ge K_m$, show that\n$$\n\\left|\\frac{p(m,n)}{\\mathcal L_m(mn)}-1-c_1 t\\right|\\le K_m t^2.\n$$\nIn particular, the relative error in the leading expression is at most $|c_1|t+K_m t^2$ on the same range.",
+      "title": "Effective error in the fixed-width rectangle partition asymptotic"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 命题明确了可铺砌多重集的计数约定，给出首项的一阶修正，并以同一个显式常数作为长度阈值和二次余项系数。",
+      "credit": "Krystian Gajdzica、Robin Visser、Maciej Zakarczemny 和 Błażej Żmija 在预印本第一版第六节第一项提出此问。Trureturing 项目完成书面系数展开和计数转移，并注明固定宽度铺砌部分沿用 loning 早期公开证明。",
+      "motivation": "定理一点二给出固定宽度下矩形分拆数的首项渐近式。本题所求的有效误差说明在给定长度时，首项能以多大的精度逼近实际计数。",
+      "statement": "设 $p(m,n)$ 为能够用轴平行的矩形块铺满 $m\\times n$ 矩形的多重集数。每块矩形的两条边长均为正整数。尺寸为 $a\\times b$ 和 $b\\times a$ 的矩形块属于同一种类型。同一多重集无论能实现多少种铺法，都只计一次。\n\n原作者要求给出定理一点二固定宽度渐近式的有效误差项。记\n$$\nH_m=\\sum_{a=1}^{m}\\frac1a,\\qquad\nA=\\frac{\\pi^2 H_m}{6},\\qquad B=\\frac{m^2}{2},\\qquad\nC=\\frac{(m!)^{m-1/2}}{(2\\pi)^{m/2}},\\qquad t=\\sqrt{\\frac{A}{mn}}.\n$$\n定理的首项为\n$$\n\\mathcal L_m(mn)=\\frac{C}{2\\sqrt{\\pi A}}t^{B+3/2}\\exp(2A/t).\n$$\n证明下列定量答案。定义\n$$\nK_m=2^{1024(m+1)^4},\\qquad\nc_1=-\\frac{m(m+1)(3m^2-m-1)}{48}\n    -\\frac{(2B+1)(2B+3)}{16A}.\n$$\n对每个正整数 $m$ 及每个满足 $n\\ge K_m$ 的整数 $n$，证明\n$$\n\\left|\\frac{p(m,n)}{\\mathcal L_m(mn)}-1-c_1 t\\right|\\le K_m t^2.\n$$\n因而在同一范围内，首项的相对误差至多为 $|c_1|t+K_m t^2$。",
+      "title": "固定宽度矩形分拆渐近式的有效误差"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-054735-0191-EffectiveFixedWidthRectanglePartitionAsymptoticError",
+  "review_scope": {
+    "boundary_cases": "The fixed estimate covers m = 1 and n equal to the cutoff. For width one every relaxed multiset yields a tiling by placing the rods consecutively.",
+    "correspondence": {
+      "conclusion": "The normalized count admits the displayed correction c₁t with absolute remainder at most K_m t². A triangle inequality gives the manuscript's relative-error corollary.",
+      "correspondence": "Theorem 1.2's leading factor results from substituting N = mn and t² = A/N into the frozen expression. The fixed note proves the required relaxed coefficient estimate and transfers it to the tilable count.",
+      "definitions": "The Lean count uses a set of finite multisets of sorted integer side pairs, with a finite family of real origins and a unique half-open covering witness.",
+      "hypotheses": "The width ranges over all positive integers. For each width, the length ranges over integers at or above the stated positive cutoff.",
+      "reviewer": "site-review-9XV7snfDWHOk9J89WVhXILoO1wLJoIciwA33rCAuRgg",
+      "scope": "This formalizes the effective-error clause at fixed width, using the same count and leading term as the paper. The packing-ratio estimate and the growing-width question have separate scopes.",
+      "source_statement": "Section 6(1), page 16, of arXiv:2611.37813v1 asks for an effective error in Theorem 1.2. Theorem 1.2, page 3, supplies the fixed-width leading equivalent."
+    },
+    "dependencies": "The paper fixes the definition and leading equivalent. The cited project note provides the fixed-width coefficient and transfer proof. The note's Lean scope lists auxiliary results.",
+    "domains": "Both host dimensions and both tile side lengths are integers with the indicated positivity. Tile origins and the normalized asymptotic expression are real.",
+    "nonvacuity": "At the cutoff the host has positive area and admits the single-piece tiling. Finiteness follows from the area and side bounds, and the leading factor is positive.",
+    "preparer": "site-publication-fb0f5991c5a8be851fd82a5a2c91f18c263c6822",
+    "reviewer": "site-review-9XV7snfDWHOk9J89WVhXILoO1wLJoIciwA33rCAuRgg",
+    "source_sha256": "45621ff59b58f9700cb06b77f7159ed11d4945f559112cd37fd8ef625dc4d430",
+    "target_digest": "e04ff30d8a577b0c035c19112c84d8bd03c36ff9de9eb22ac0446d41fcbd1e7e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Krystian Gajdzica",
+      "Robin Visser",
+      "Maciej Zakarczemny",
+      "Błażej Żmija"
+    ],
+    "locator": "Section Six, item One, second clause of the first sentence, page sixteen. The leading expression is in Theorem One dot Two on page three.",
+    "path": "README.md",
+    "prior_credit": "Gajdzica, Visser, Zakarczemny and Żmija posed the question. The Trureturing note gives a written coefficient expansion with effective constants. Its fixed-width packing argument adapts the earlier public proof posted by loning. The registered error bound uses a coarser explicit cutoff and remainder constant.",
+    "revision": "fb0f5991c5a8be851fd82a5a2c91f18c263c6822",
+    "sha256": "45621ff59b58f9700cb06b77f7159ed11d4945f559112cd37fd8ef625dc4d430"
+  },
+  "source_digest": "45621ff59b58f9700cb06b77f7159ed11d4945f559112cd37fd8ef625dc4d430",
+  "sources": {
+    "README.md": {
+      "sha256": "45621ff59b58f9700cb06b77f7159ed11d4945f559112cd37fd8ef625dc4d430"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let tileCount : ℕ → ℕ → ℕ := fun m n =>\n    Set.ncard {pieces : Multiset (ℕ × ℕ) |\n      ∃ (k : ℕ) (sides : Fin k → ℕ × ℕ) (origin : Fin k → ℝ × ℝ),\n        let contains := fun (i : Fin k) (x y : ℝ) =>\n          (origin i).1 ≤ x ∧ x < (origin i).1 + ((sides i).1 : ℝ) ∧\n          (origin i).2 ≤ y ∧ y < (origin i).2 + ((sides i).2 : ℝ)\n        (↑(List.ofFn fun i =>\n          (min (sides i).1 (sides i).2, max (sides i).1 (sides i).2)) :\n          Multiset (ℕ × ℕ)) = pieces ∧\n        (∀ i : Fin k,\n          0 < (sides i).1 ∧ 0 < (sides i).2 ∧\n          0 ≤ (origin i).1 ∧ 0 ≤ (origin i).2 ∧\n          (origin i).1 + ((sides i).1 : ℝ) ≤ (m : ℝ) ∧\n          (origin i).2 + ((sides i).2 : ℝ) ≤ (n : ℝ)) ∧\n        (∀ x y : ℝ, 0 ≤ x → x < (m : ℝ) → 0 ≤ y → y < (n : ℝ) →\n          ∃! i : Fin k, contains i x y) }\n  ∀ m : ℕ, 1 ≤ m →\n    let cutoff : ℕ := 2 ^ (1024 * (m + 1) ^ 4)\n    ∀ n : ℕ, cutoff ≤ n →\n      let harmonic : ℝ := (Finset.range m).sum fun a => 1 / ((a : ℝ) + 1)\n      let area : ℝ := (m : ℝ) * (n : ℝ)\n      let A : ℝ := Real.pi ^ 2 * harmonic / 6\n      let B : ℝ := (m : ℝ) ^ 2 / 2\n      let C : ℝ := Real.rpow (Nat.factorial m : ℝ) ((m : ℝ) - 1 / 2) /\n        Real.rpow (2 * Real.pi) ((m : ℝ) / 2)\n      let t : ℝ := Real.sqrt (A / area)\n      let leading : ℝ := C / (2 * Real.sqrt (Real.pi * A)) *\n        Real.rpow t (B + 3 / 2) * Real.exp (2 * A / t)\n      let D : ℝ := -((m : ℝ) * ((m : ℝ) + 1) *\n        (3 * (m : ℝ) ^ 2 - (m : ℝ) - 1)) / 48\n      let c₁ : ℝ := D - (2 * B + 1) * (2 * B + 3) / (16 * A)\n      |(tileCount m n : ℝ) / leading - 1 - c₁ * t| ≤ (cutoff : ℝ) * t ^ 2\n",
+    "state": "preparing",
+    "target_digest": "e04ff30d8a577b0c035c19112c84d8bd03c36ff9de9eb22ac0446d41fcbd1e7e"
+  },
+  "target_id": "proposition"
+}
